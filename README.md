@@ -1,52 +1,46 @@
-# 🐋 Cetário — Explorando os Cetáceos
+# Cetário — Aplicação Web Interativa sobre Cetáceos
 
-> Site educativo e interativo sobre as principais espécies de cetáceos do mundo, com carrossel animado, modal de detalhes e design oceânico imersivo.
+![HTML5](https://img.shields.io/badge/HTML5-Sem%C3%A2ntico-E34F26?style=flat-square&logo=html5&logoColor=FFFFFF)
+![CSS3](https://img.shields.io/badge/CSS3-Anima%C3%A7%C3%B5es-1572B6?style=flat-square&logo=css3&logoColor=FFFFFF)
+![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla_ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=000000)
+![Design Responsivo](https://img.shields.io/badge/Design-Responsivo-2EA44F?style=flat-square)
 
-![HTML5](https://img.shields.io/badge/HTML5-semântico-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-animações-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Responsivo](https://img.shields.io/badge/Design-Responsivo-4CAF50?style=for-the-badge&logo=responsive-design&logoColor=white)
+Aplicação web interativa em página única (*one-page*) dedicada à apresentação de espécies de cetáceos, construída integralmente com **HTML5 semântico, CSS3 e JavaScript puro (Vanilla JS)**, reunindo carrossel adaptativo, modal informativo detalhado e tabela comparativa de sete espécies.
 
----
-
-## 📋 Sobre o Projeto
-
-O **Cetário** é um site de página única (one-page) com tema oceânico dedicado a apresentar e divulgar informações sobre cetáceos — a família que inclui baleias, golfinhos e botos. O projeto foi desenvolvido integralmente com **HTML, CSS e JavaScript puro** (sem frameworks), e foi criado como peça central do meu portfólio de frontend.
-
-A proposta foi unir curiosidade pessoal por biologia marinha com a prática de conceitos essenciais do frontend: manipulação do DOM, eventos, carrossel customizado, modais dinâmicos e CSS animado.
+- **Repositório:** [github.com/paaulo-13/cetario](https://github.com/paaulo-13/cetario)
 
 ---
 
-## ✨ Funcionalidades
+## Sobre o Projeto
 
-### 🌊 Animação de Splash na Entrada
-- Ao carregar a página, uma animação de ondas (`#splash`) é exibida, criando uma experiência de "mergulho" imersiva antes do conteúdo aparecer
-- O botão **"Explore"** da seção hero dispara uma animação de partículas de água geradas dinamicamente via JavaScript: bolhas de tamanhos e posições aleatórias surgem e desaparecem com animação CSS
+O **Cetário** nasceu com o objetivo de transformar conteúdo informativo sobre biologia marinha (baleias, golfinhos e botos) em uma interface navegável e responsiva sem recorrer a frameworks ou bibliotecas de componentes.
 
-### 🎠 Carrossel de Espécies
-- Apresenta **7 espécies** de cetáceos em um carrossel horizontal deslizante
-- Navegação pelos botões `‹` e `›` (anterior e próximo), com lógica de limites para não ultrapassar o início ou fim
-- O item central recebe a classe `.destaque`, com efeito visual de escala e destaque em relação aos demais
-- O carrossel é **responsivo**: em dispositivos móveis (`<= 768px`) utiliza `100vw` por item, e em desktop usa `40vw`, com offset calculado dinamicamente via `calcularOffset()`
-- Ao redimensionar a janela, a posição é recalculada automaticamente com o evento `resize`
+- **Problema real:** apresentar múltiplas espécies com dados taxonômicos, métricas físicas e galerias visuais em uma página única, mantendo legibilidade e fluidez tanto em telas móveis quanto em desktop.
+- **Decisão técnica:** estruturar os dados das 7 espécies em um dicionário JavaScript dedicado (`especies`), calcular dinamicamente o deslocamento do carrossel conforme o *viewport* (`calcularOffset`) e isolar animações de entrada, partículas e estilização em CSS3 com variáveis temáticas e manipulação direta do DOM.
+- **Resultado observável:** aplicação leve, sem dependências de *build* ou *runtime* externo, com carrossel responsivo, modal dinâmico por espécie, animação de abertura e controle de navegação para dispositivos móveis.
 
-### 🔍 Modal de Detalhes por Espécie
-- Ao clicar em qualquer card do carrossel, um **modal** é aberto com informações científicas detalhadas da espécie selecionada
-- O modal exibe: **nome popular, nome científico, grupo taxonômico, estado de conservação, peso, tamanho, alimentação, distribuição geográfica e curiosidade**
-- A imagem do animal é posicionada com um `transform` específico para cada espécie, criando composições visuais únicas dentro do modal
-- O modal é fechado pelo botão `×` no canto superior
+---
 
-### 📱 Menu Hambúrguer
-- A navbar possui um botão hambúrguer que exibe/oculta o menu de navegação via `classList.toggle('aberto')`
-- O menu contém links para as seções: Espécies, Sobre e Contato
+## Funcionalidades e Arquitetura
 
-### 🎨 Design Oceânico Imersivo
-- Paleta de cores inspirada no oceano com variáveis CSS (`--ocean-light`, etc.)
-- Tipografia com **Montserrat**, **Roboto** e **Roboto Condensed** (Google Fonts)
-- Ícones sociais integrados via **Font Awesome 7**
-- Animações CSS suaves em todo o carrossel e nos elementos interativos
+### Funcionalidades Principais
 
-### 🐬 Espécies Catalogadas
+- **Animação de Splash e Partículas na Entrada:**
+  - Ao carregar a página, a camada `#splash` exibe uma animação de ondas antes da apresentação do conteúdo principal.
+  - O botão **"Explore"** na seção `#hero` aciona um gerador dinâmico em JavaScript que cria 8 partículas de água (bolhas com tamanhos e posições aleatórias) animadas via CSS e removidas automaticamente após `1.2s`.
+- **Carrossel Adaptativo de 7 Espécies:**
+  - Exibe 7 cetáceos em trilha horizontal deslizante com controles de navegação `‹` e `›` e bloqueio de limites no início e no fim da lista.
+  - O card central recebe a classe `.destaque`, aplicando escala e ênfase visual em relação aos itens adjacentes.
+  - O comportamento é adaptado à largura da tela: em dispositivos móveis (`<= 768px`), cada item ocupa `100vw`; em desktop, `40vw`, com reposicionamento recalculado automaticamente no evento `resize`.
+- **Modal Informativo por Espécie:**
+  - Ao selecionar qualquer card do carrossel, o `#modal` é preenchido dinamicamente com nome popular, nome científico, grupo taxonômico, estado de conservação, peso, tamanho, alimentação, distribuição geográfica e curiosidade.
+  - Cada registro define um valor próprio de `transform` para enquadrar a imagem do animal dentro do modal, com fechamento pelo botão `×`.
+- **Menu Hambúrguer Responsivo:**
+  - A barra de navegação alterna a visibilidade dos links internos (*Espécies*, *Sobre* e *Contato*) por meio de `classList.toggle('aberto')`.
+- **Design Oceânico:**
+  - Paleta baseada em variáveis CSS (como `--ocean-light`), tipografia via **Google Fonts** (**Montserrat**, **Roboto** e **Roboto Condensed**) e ícones sociais via **Font Awesome 7**.
+
+### Tabela Comparativa das 7 Espécies Catalogadas
 
 | # | Nome Popular | Nome Científico | Grupo |
 |---|---|---|---|
@@ -58,105 +52,111 @@ A proposta foi unir curiosidade pessoal por biologia marinha com a prática de c
 | 6 | Cachalote | *Physeter macrocephalus* | Baleia dentada |
 | 7 | Beluga | *Delphinapterus leucas* | Baleia dentada |
 
----
+### Estrutura de Arquivos e Semântica HTML
 
-## 🧱 Estrutura do Projeto
-
-```
+```text
 cetario/
 ├── index.html          # Estrutura semântica completa da página
 ├── css/
-│   └── style.css       # Todos os estilos, variáveis, animações e responsividade
+│   └── style.css       # Variáveis CSS, layout responsivo, keyframes e transições
 ├── scripts/
-│   └── script.js       # Toda a lógica de interação: carrossel, modal, splash, hambúrguer
+│   └── script.js       # Lógica de carrossel, modal, splash, partículas e menu
 └── assets/
-    └── images/         # Imagens das espécies e assets visuais
+    └── images/         # Imagens das 7 espécies, logotipo e ativos visuais
 ```
 
-### Estrutura Semântica da Página
+Organização semântica principal no `index.html` (`<header>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<dl>`):
 
-```
-<header>  → Navbar com logo e menu hambúrguer
+```text
+<header>                -> Navbar com logotipo e menu hambúrguer
 <main>
-  <section #hero>     → Título principal e botão de entrada animado
-  <section #species>  → Carrossel de cetáceos com botões de navegação
-  <section #about>    → Texto sobre o projeto
-<footer #contact>     → Informações do autor com links sociais
-<div #splash>         → Overlay de animação de ondas de entrada
-<div #modal>          → Modal de detalhes da espécie clicada
+  <section #hero>       -> Apresentação inicial e botão Explore com partículas
+  <section #species>    -> Carrossel adaptativo das 7 espécies e controles ‹ ›
+  <section #about>      -> Contextualização do projeto e curiosidades
+<footer #contact>       -> Créditos do autor e links sociais
+<div #splash>           -> Overlay de animação de ondas na entrada
+<div #modal>            -> Modal dinâmico de detalhes da espécie selecionada
 ```
 
----
+### Mecanismos JavaScript Implementados
 
-## ⚙️ Lógica JavaScript — Principais Mecanismos
+#### 1. Cálculo Adaptativo de Deslocamento (`calcularOffset`)
 
-### Carrossel Adaptativo
 ```js
 function calcularOffset(indice) {
     if (isMobile()) {
-        return -indice * 100; // 100vw por item no mobile
+        return -indice * 100; // 100vw por item em telas moveis
     } else {
-        return 30 - indice * 40; // 40vw por item no desktop
+        return 30 - indice * 40; // 40vw por item em desktop
     }
 }
 ```
 
-### Gerador de Partículas de Água
+#### 2. Gerador Dinâmico de Partículas de Água
+
 ```js
-// Cria 8 bolhas com tamanho e posição aleatórios
+// Cria 8 bolhas com tamanho e posicao aleatorios ao clicar em Explore
 for (let i = 0; i < 8; i++) {
     let gota = document.createElement('div');
     let tamanho = Math.random() * 22 + 8;
-    // ... animação CSS com remoção automática após 1.2s
+    // Aplica animacao CSS e remove o elemento do DOM apos 1.2s
 }
 ```
 
-### Objeto de Dados — Espécies
-Cada espécie é armazenada como um objeto JavaScript com todos os seus atributos e um valor de `transform` customizado para posicionamento da imagem no modal:
+#### 3. Dicionário Estruturado de Espécies (`especies`)
+
 ```js
 let especies = {
-    azul: { nome, cientifico, grupo, conservacao, peso, tamanho, alimentacao, distribuicao, curiosidade, transform },
-    jubarte: { ... },
-    // ...
-}
+    azul: {
+        nome, cientifico, grupo, conservacao,
+        peso, tamanho, alimentacao, distribuicao,
+        curiosidade, transform
+    },
+    jubarte: { /* ... */ }
+    // Demais especies catalogadas
+};
 ```
 
----
+### Tecnologias Utilizadas
 
-## 🛠️ Tecnologias Utilizadas
-
-| Tecnologia | Uso |
+| Tecnologia | Aplicação no Projeto |
 |---|---|
-| **HTML5 Semântico** | Estrutura acessível com `<header>`, `<main>`, `<section>`, `<article>`, `<footer>`, `<dl>` |
-| **CSS3** | Layout responsivo, variáveis CSS, keyframes, transições e pseudo-elementos |
-| **JavaScript ES6** | Manipulação do DOM, eventos, geração dinâmica de elementos, lógica do carrossel e modal |
-| **Google Fonts** | Montserrat, Roboto e Roboto Condensed |
-| **Font Awesome 7** | Ícones de redes sociais (GitHub e LinkedIn) |
+| **HTML5 Semântico** | Marcação estrutural com `<header>`, `<main>`, `<section>`, `<article>`, `<footer>` e `<dl>` |
+| **CSS3** | Responsividade com *viewport units*, variáveis CSS, `@keyframes`, transições e pseudo-elementos |
+| **JavaScript (ES6+)** | Manipulação do DOM, eventos (`click`, `resize`), criação dinâmica de elementos, carrossel e modal |
+| **Google Fonts** | Famílias tipográficas *Montserrat*, *Roboto* e *Roboto Condensed* |
+| **Font Awesome 7** | Ícones vetoriais na área de contato |
 
 ---
 
-## 🚀 Como Executar
+## Como Executar
 
-Este projeto não requer nenhuma instalação ou build. Basta abrir o arquivo diretamente no navegador:
+O projeto utiliza apenas arquivos estáticos e não exige etapa de instalação ou compilação.
 
-```bash
-# Clone o repositório
+### Execução Local Direta
+
+```powershell
 git clone https://github.com/paaulo-13/cetario.git
-
-# Abra no navegador
-# Opção 1: Clique duplo em index.html
-# Opção 2: Use a extensão Live Server no VS Code
+Set-Location cetario
 ```
 
+Após clonar o repositório, escolha uma das opções abaixo:
+
+1. **Abertura direta:** abra o arquivo `index.html` diretamente no navegador.
+2. **Servidor local (recomendado para desenvolvimento):** utilize a extensão **Live Server** no VS Code ou inicie um servidor HTTP simples com Python:
+
+```powershell
+python -m http.server 8000
+```
+
+Em seguida, acesse `http://localhost:8000` no navegador.
+
 ---
 
-## 👤 Autor
+## Autor
 
-**Paulo Moreira**
-Estudante de Análise e Desenvolvimento de Sistemas — UNIJORGE
+**Paulo Sérgio Moreira** — Graduando em Análise e Desenvolvimento de Sistemas (UNIJORGE), Técnico em Eletrônica (IFBA) e profissional de Operações de TI construindo interfaces web práticas e automações operacionais.
 
-> *"Os cetáceos são animais incríveis e misteriosos e entender mais sobre criaturas tão diversas e versáteis em nosso mundo é um prazer imenso."*
-
-[![GitHub](https://img.shields.io/badge/GitHub-paaulo--13-181717?style=flat-square&logo=github)](https://github.com/paaulo-13?tab=repositories)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-paulosergio13-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/paulosergio13/)
-[![Email](https://img.shields.io/badge/Email-thepaulo1313@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:thepaulo1313@gmail.com)
+- **GitHub:** [github.com/paaulo-13](https://github.com/paaulo-13)
+- **LinkedIn:** [linkedin.com/in/paulosergio13](https://www.linkedin.com/in/paulosergio13/)
+- **E-mail:** [thepaulo1313@gmail.com](mailto:thepaulo1313@gmail.com)
